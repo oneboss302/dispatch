@@ -49,6 +49,7 @@ jobs:
           [ "$(date -u +%H)" = "10" ] || exit 0
           day=$(TZ=America/New_York date -d yesterday +%F)
           [ -f "archive/$day.json" ] && exit 0
+          mkdir -p archive
           python3 - "$day" <<'PY'
           import json, sys
           from datetime import datetime
